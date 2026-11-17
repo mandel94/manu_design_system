@@ -18,6 +18,15 @@ _THEME_KEYS = (
     ("secondaryBackgroundColor", "semantic.color.background.surface"),
     ("textColor", "semantic.color.text.primary"),
 )
+_EXTRA_COLOR_KEYS = (
+    ("borderColor", "semantic.color.border.default"),
+    ("linkColor", "semantic.color.action.default"),
+    ("redColor", "semantic.color.status.error"),
+    ("greenColor", "semantic.color.status.success"),
+    ("orangeColor", "semantic.color.status.warning"),
+)
+_HEADING_SIZES = ("2xl", "xl", "lg", "base", "sm", "xs")
+_HEX6_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 class TokenError(Exception):
@@ -126,14 +135,70 @@ def _build_css(light, dark, compact):
     return "\n\n".join(blocks) + "\n"
 
 
+def interpolate_palette(colors, n):
+    """Porta una lista di colori `#RRGGBB` a `n` colori equispaziati.
+
+    Interpolazione lineare per canale; arrotondamento per eccesso sul .5.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 2:
+        raise TokenError(f"numero di colori non valido: {n!r} (minimo 2)")
+    if not colors:
+        raise TokenError("palette vuota")
+    channels = []
+    for color in colors:
+        if not isinstance(color, str) or not _HEX6_RE.fullmatch(color):
+            raise TokenError(f"colore esadecimale non valido: {color!r}")
+        channels.append(tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
+
+    last = len(channels) - 1
+    den = n - 1
+    out = []
+    for i in range(n):
+        k, rem = divmod(i * last, den)
+        if k >= last:
+            rgb = channels[last]
+        else:
+            a, b = channels[k], channels[k + 1]
+            rgb = tuple(
+                int((a[c] * (den - rem) + b[c] * rem) / den + 0.5) for c in range(3)
+            )
+        out.append("#{:02X}{:02X}{:02X}".format(*rgb))
+    return out
+
+
+def _toml_array(values):
+    return "[" + ", ".join(f'"{v}"' for v in values) + "]"
+
+
 def _build_config(light, dark):
-    lines = []
+    radius = light["primitive.radius.md"]
+    font_size = int(light["primitive.font.size.base"].removesuffix("px"))
+    headings = [light[f"primitive.font.size.{s}"] for s in _HEADING_SIZES]
+    lines = [
+        "[theme]",
+        f'baseRadius = "{radius}"',
+        f'buttonRadius = "{radius}"',
+        f"baseFontSize = {font_size}",
+        f"headingFontSizes = {_toml_array(headings)}",
+    ]
     for mode, flat in (("dark", dark), ("light", light)):
-        if lines:
-            lines.append("")
+        lines.append("")
         lines.append(f"[theme.{mode}]")
         for key, path in sorted(_THEME_KEYS):
             lines.append(f'{key} = "{flat[path]}"')
+        for key, path in _EXTRA_COLOR_KEYS:
+            lines.append(f'{key} = "{flat[path]}"')
+        categorical = [f"semantic.color.data.categorical.{i}" for i in range(1, 9)]
+        lines.append(
+            "chartCategoricalColors = "
+            + _toml_array([flat[p] for p in categorical])
+        )
+        for key, name in (
+            ("chartSequentialColors", "sequential"),
+            ("chartDivergingColors", "diverging"),
+        ):
+            base = [flat[f"semantic.color.data.{name}.{i}"] for i in range(1, 8)]
+            lines.append(f"{key} = {_toml_array(interpolate_palette(base, 10))}")
     return "\n".join(lines) + "\n"
 
 

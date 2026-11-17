@@ -1,11 +1,33 @@
+[theme]
+baseRadius = "8px"
+buttonRadius = "8px"
+baseFontSize = 16
+headingFontSizes = ["24px", "20px", "18px", "16px", "14px", "12px"]
+
 [theme.dark]
 backgroundColor = "#0A0A0A"
 primaryColor = "#60A5FA"
 secondaryBackgroundColor = "#171717"
 textColor = "#FAFAFA"
+borderColor = "#404040"
+linkColor = "#60A5FA"
+redColor = "#F87171"
+greenColor = "#4ADE80"
+orangeColor = "#FBBF24"
+chartCategoricalColors = ["#56B4E9", "#E8793A", "#2EC4A6", "#E27BB1", "#9D86E9", "#D9B23A", "#94A3B8", "#E5E5E5"]
+chartSequentialColors = ["#1E40AF", "#1D49CA", "#2055DE", "#2563EB", "#3478F2", "#478EF7", "#60A5FA", "#82BAFC", "#A2CCFD", "#BFDBFE"]
+chartDivergingColors = ["#93C5FD", "#5898F8", "#3171EC", "#1D4ED8", "#344573", "#67462E", "#B45309", "#DF850A", "#F7B021", "#FCD34D"]
 
 [theme.light]
 backgroundColor = "#FAFAFA"
 primaryColor = "#2563EB"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#171717"
+borderColor = "#D4D4D4"
+linkColor = "#2563EB"
+redColor = "#DC2626"
+greenColor = "#15803D"
+orangeColor = "#B45309"
+chartCategoricalColors = ["#0072B2", "#D55E00", "#007F73", "#B5427F", "#6A4FB8", "#9A7200", "#5B6B7F", "#262626"]
+chartSequentialColors = ["#DBEAFE", "#C8E0FE", "#B0D4FE", "#93C5FD", "#71B0FB", "#5499F9", "#3B82F6", "#275FE2", "#1D47BE", "#1E3A8A"]
+chartDivergingColors = ["#1D4ED8", "#3171EC", "#5898F8", "#93C5FD", "#CADAED", "#EDDFB2", "#FCD34D", "#F7B021", "#DF850A", "#B45309"]
