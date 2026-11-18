@@ -1,7 +1,7 @@
 r"""Pagina Streamlit che mostra i token del design system.
 
 Avvio dalla radice del repo:
-    .\.venv\Scripts\python.exe -m streamlit run gallery/tokens_page.py
+    .\.venv\Scripts\python.exe -m streamlit run gallery/app.py
 
 Tutti i valori (colori, misure, font) arrivano da `tokens/tokens.json` tramite
 `resolve`; la pagina non definisce valori di stile propri.
@@ -10,27 +10,32 @@ Tutti i valori (colori, misure, font) arrivano da `tokens/tokens.json` tramite
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import streamlit as st  # noqa: E402
 
+from gallery.texts import t  # noqa: E402
 from tools.build_tokens import contrast_ratio, load_tokens, resolve  # noqa: E402
 
 CONTRAST_THRESHOLD = 3.0  # regola 15: 3:1 per gli elementi grafici
 CATEGORICAL_COUNT = 8
 SCALE_COUNT = 7
-THEMES = (("light", "Tema chiaro"), ("dark", "Tema scuro"))
-STATUSES = (("success", "Successo"), ("warning", "Avviso"), ("error", "Errore"))
+THEMES = (("light", t("label.theme_light")), ("dark", t("label.theme_dark")))
+STATUSES = (
+    ("success", t("label.status_success")),
+    ("warning", t("label.status_warning")),
+    ("error", t("label.status_error")),
+)
 SURFACE_TOKENS = (
-    ("background.page", "Sfondo pagina"),
-    ("background.surface", "Superficie"),
-    ("text.primary", "Testo primario"),
-    ("text.secondary", "Testo secondario"),
-    ("border.default", "Bordo"),
-    ("action.default", "Azione"),
-    ("action.text", "Testo su azione"),
+    ("background.page", t("label.surface_page")),
+    ("background.surface", t("label.surface_surface")),
+    ("text.primary", t("label.surface_text_primary")),
+    ("text.secondary", t("label.surface_text_secondary")),
+    ("border.default", t("label.surface_border")),
+    ("action.default", t("label.surface_action")),
+    ("action.text", t("label.surface_action_text")),
 )
 
 
@@ -57,8 +62,8 @@ def _format_ratio(ratio):
 def _contrast_label(fg, bg):
     ratio = contrast_ratio(fg, bg)
     if ratio >= CONTRAST_THRESHOLD:
-        return f"{_format_ratio(ratio)} &#10003; supera 3:1"
-    return f"{_format_ratio(ratio)} &#10007; sotto 3:1"
+        return f"{_format_ratio(ratio)} &#10003; {t('label.contrast_pass')}"
+    return f"{_format_ratio(ratio)} &#10007; {t('label.contrast_fail')}"
 
 
 def _swatch(flat, color, size):
@@ -94,7 +99,7 @@ def _categorical_html(flat, surface):
     for i in range(1, CATEGORICAL_COUNT + 1):
         color = _color(flat, f"data.categorical.{i}")
         rows.append(_row(flat, color, str(i), _contrast_label(color, surface)))
-    return _heading(flat, "Palette categorica") + "".join(rows)
+    return _heading(flat, t("title.palette_categorical")) + "".join(rows)
 
 
 def _strip_html(flat, family, title):
@@ -117,12 +122,12 @@ def _status_html(flat, surface):
     for key, label in STATUSES:
         color = _color(flat, f"status.{key}")
         rows.append(_row(flat, color, label, _contrast_label(color, surface)))
-    return _heading(flat, "Colori di stato") + "".join(rows)
+    return _heading(flat, t("title.status_colors")) + "".join(rows)
 
 
 def _surface_html(flat):
     rows = [_row(flat, _color(flat, name), label, name) for name, label in SURFACE_TOKENS]
-    return _heading(flat, "Superficie, testo, bordo e azione") + "".join(rows)
+    return _heading(flat, t("title.surface_colors")) + "".join(rows)
 
 
 def _theme_panel(flat, title):
@@ -132,8 +137,8 @@ def _theme_panel(flat, title):
     border = _color(flat, "border.default")
     body = (
         _categorical_html(flat, surface)
-        + _strip_html(flat, "sequential", "Palette sequenziale")
-        + _strip_html(flat, "diverging", "Palette divergente")
+        + _strip_html(flat, "sequential", t("title.palette_sequential"))
+        + _strip_html(flat, "diverging", t("title.palette_diverging"))
         + _status_html(flat, surface)
         + _surface_html(flat)
     )
@@ -155,8 +160,8 @@ def render_themes(data):
 
 
 def render_type_scale(flat):
-    st.subheader("Scala tipografica")
-    st.caption("Le sei misure di `primitive.font.size`.")
+    st.subheader(t("title.type_scale"))
+    st.caption(t("caption.type_scale"))
     prefix = "primitive.font.size."
     lines = []
     for path, value in flat.items():
@@ -164,14 +169,14 @@ def render_type_scale(flat):
             name = path[len(prefix):]
             lines.append(
                 f'<div style="font-size:{value};margin:{flat["primitive.space.1"]} 0">'
-                f"{name} ({value}): Il design system parla italiano</div>"
+                f"{name} ({value}): {t('body.type_sample')}</div>"
             )
     st.html("".join(lines))
 
 
 def render_space_scale(flat):
-    st.subheader("Scala delle spaziature")
-    st.caption("Ogni barra e' larga quanto il valore del token.")
+    st.subheader(t("title.space_scale"))
+    st.caption(t("caption.space_scale"))
     prefix = "primitive.space."
     color = _color(flat, "action.default")
     height = flat["primitive.space.4"]
@@ -205,29 +210,29 @@ def _density_box(flat, title):
         f'<div style="border:1px dashed {border};border-radius:{radius};'
         f'margin:{flat["primitive.space.2"]} 0;padding:{inset};'
         f'display:flex;flex-direction:column;gap:{gap}">{row}{row}</div>'
-        f"<ul><li>inset: <code>{inset}</code></li>"
-        f"<li>gap: <code>{gap}</code></li>"
-        f"<li>altezza riga: <code>{height}</code></li></ul></div>"
+        f"<ul><li>{t('label.density_inset')}: <code>{inset}</code></li>"
+        f"<li>{t('label.density_gap')}: <code>{gap}</code></li>"
+        f"<li>{t('label.density_row_height')}: <code>{height}</code></li></ul></div>"
     )
 
 
 def render_density(data):
-    st.subheader("Densita': comoda e compatta")
-    st.caption("Cambiano solo i token di densita', mai i componenti.")
+    st.subheader(t("title.density"))
+    st.caption(t("caption.density"))
     columns = st.columns(2)
-    for column, (key, title) in zip(columns, (("comfortable", "Comoda"), ("compact", "Compatta"))):
+    densities = (
+        ("comfortable", t("label.density_comfortable")),
+        ("compact", t("label.density_compact")),
+    )
+    for column, (key, title) in zip(columns, densities):
         with column:
             st.html(_density_box(data[key], title))
 
 
 def main():
-    st.set_page_config(page_title="Token del design system", layout="wide")
     data = _load()
-    st.title("Token del design system")
-    st.write(
-        "Palette, tipografia, spaziature e densita' lette direttamente da "
-        "`tokens/tokens.json`: i due temi sono mostrati affiancati sul loro sfondo reale."
-    )
+    st.title(t("title.tokens"))
+    st.write(t("body.tokens_intro"))
     render_themes(data)
     render_type_scale(data["light"])
     render_space_scale(data["light"])

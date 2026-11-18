@@ -28,7 +28,18 @@ core/        primitive e componenti composti
 datakit/     grafici, tabelle, KPI, filtri, selettore di periodo, formattatori
 templates/   dashboard, esplorazione, report
 gallery/     galleria dei componenti e delle regole d'uso
+  app.py         ingresso della galleria
+  app_pages/     le pagine (token, core)
+  texts.py       i testi visibili, letti con t(chiave)
 docs/        guida di riferimento
+```
+
+## Avvio della galleria
+
+Dalla radice del repo:
+
+```
+.\.venv\Scripts\python.exe -m streamlit run gallery/app.py
 ```
 
 ## Roadmap

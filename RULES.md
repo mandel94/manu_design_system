@@ -40,3 +40,7 @@ Regole brevi e numerate. Valgono per chi scrive il codice, assistenti di coding 
 
 20. Regola del tre: un pezzo diventa componente solo al terzo riuso.
 21. Le versioni sono numerate e il CHANGELOG si aggiorna a ogni modifica.
+
+## Testi dell'interfaccia
+
+22. Il testo dell'interfaccia dà del tu: il registro è uno solo in tutta l'app.
