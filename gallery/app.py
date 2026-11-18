@@ -32,6 +32,11 @@ navigation = st.navigation(
             title=t("title.nav_core"),
             icon=":material/widgets:",
         ),
+        st.Page(
+            "app_pages/settings.py",
+            title=t("title.nav_settings"),
+            icon=":material/settings:",
+        ),
     ]
 )
 navigation.run()
