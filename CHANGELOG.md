@@ -30,6 +30,8 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/).
 - `tests/test_datakit_charts.py`: la costante `NBSP` era uno spazio normale per errore di trascrizione, ora è ` `.
 
 ### Corretto
+- Nei grafici le etichette dirette, le annotazioni e la linea delle annotazioni erano nere e sparivano in tema scuro: ora il colore si sceglie in base al contrasto con lo sfondo del tema.
+- La suite di test impiegava oltre due minuti: ora si esegue in parallelo con `pytest-xdist` (circa 35 secondi, comando in `.linking-pipeline.json`).
 - Il pulsante primario in tema scuro dopo un cambio di tema a runtime aveva testo bianco su azzurro (contrasto 2,5:1).
 - L'anello di focus dei pulsanti era semitrasparente (circa 2,2:1 sul bianco).
 

@@ -44,6 +44,8 @@ _ROOM_TOP = 24
 _LABEL_MARGIN = 0.2
 _TOOLTIP_DATE = {"it": "%d/%m/%Y", "en": "%Y-%m-%d"}
 _AXIS_DATE = {"it": "%d/%m", "en": "%m-%d"}
+# Colore dei testi e delle linee senza colore per campo: a contrasto con lo sfondo del tema.
+_CONTRAST_COLOR = {"expr": "contrast(background, 'black') > contrast(background, 'white') ? 'black' : 'white'"}
 
 
 def _check_common(summary, value_format, locale, state):
@@ -174,7 +176,7 @@ def _bar_figure(
             }
         layers.append(
             alt.Chart(part)
-            .mark_text(**mark)
+            .mark_text(color=alt.ExprRef(**_CONTRAST_COLOR), **mark)
             .encode(**position, text=alt.Text(field="label", type="nominal"))
         )
 
@@ -398,10 +400,15 @@ def _line_figure(
                 "text": [text for _, text in notes],
             }
         )
-        layers.append(alt.Chart(note_frame).mark_rule().encode(x=x_enc))
+        layers.append(
+            alt.Chart(note_frame).mark_rule(color=alt.ExprRef(**_CONTRAST_COLOR)).encode(x=x_enc)
+        )
         layers.append(
             alt.Chart(note_frame)
-            .mark_text(align="left", baseline="top", dx=_LABEL_GAP, dy=_LABEL_GAP)
+            .mark_text(
+                align="left", baseline="top", dx=_LABEL_GAP, dy=_LABEL_GAP,
+                color=alt.ExprRef(**_CONTRAST_COLOR),
+            )
             .encode(x=x_enc, y=alt.value(0), text=alt.Text(field="text", type="nominal"))
         )
 

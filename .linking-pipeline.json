@@ -1,6 +1,6 @@
 {
-  "fast_test": ".\\.venv\\Scripts\\python.exe -m pytest -q",
-  "full_test": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+  "fast_test": ".\\.venv\\Scripts\\python.exe -m pytest -q -n auto",
+  "full_test": ".\\.venv\\Scripts\\python.exe -m pytest -q -n auto",
   "smoke": ".\\.venv\\Scripts\\python.exe tools/build_tokens.py",
   "fast_test_timeout": 120
 }

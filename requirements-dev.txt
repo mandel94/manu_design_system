@@ -1,2 +1,3 @@
 pytest>=9
+pytest-xdist>=3
 streamlit>=1.67
