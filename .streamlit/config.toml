@@ -28,6 +28,6 @@ linkColor = "#2563EB"
 redColor = "#DC2626"
 greenColor = "#15803D"
 orangeColor = "#B45309"
-chartCategoricalColors = ["#0072B2", "#D55E00", "#007F73", "#B5427F", "#6A4FB8", "#9A7200", "#5B6B7F", "#262626"]
+chartCategoricalColors = ["#0072B2", "#D55E00", "#2C7A57", "#B5427F", "#6A4FB8", "#984400", "#5B6B7F", "#262626"]
 chartSequentialColors = ["#DBEAFE", "#C8E0FE", "#B0D4FE", "#93C5FD", "#71B0FB", "#5499F9", "#3B82F6", "#275FE2", "#1D47BE", "#1E3A8A"]
 chartDivergingColors = ["#1D4ED8", "#3171EC", "#5898F8", "#93C5FD", "#CADAED", "#EDDFB2", "#FCD34D", "#F7B021", "#DF850A", "#B45309"]

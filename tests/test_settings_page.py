@@ -238,7 +238,8 @@ def test_app_registra_la_pagina_impostazioni_con_icona_e_in_terza_posizione():
         if p.args and isinstance(p.args[0], ast.Constant)
     ]
     assert "app_pages/settings.py" in paths, "gallery/app.py non registra app_pages/settings.py"
-    assert paths == ["app_pages/tokens.py", "app_pages/core.py", "app_pages/settings.py"]
+    # Le pagine aggiunte dopo (es. quella del kit dati) non spostano le prime tre.
+    assert paths[:3] == ["app_pages/tokens.py", "app_pages/core.py", "app_pages/settings.py"]
     settings_page = pages[paths.index("app_pages/settings.py")]
     icons = [
         kw.value.value

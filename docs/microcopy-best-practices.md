@@ -30,7 +30,7 @@ Per questo le regole qui sotto sono **verificabili**. "Scrivi in modo chiaro" no
 
 ## Lunghezze indicative
 
-Sono limiti di partenza: tarali sui casi reali del progetto. Un testo che non ha spazio per divagare divaga meno.
+Sono limiti di partenza: tarali sui testi reali del progetto. Un testo che non ha spazio per divagare divaga meno.
 
 | Elemento | Limite |
 | --- | --- |

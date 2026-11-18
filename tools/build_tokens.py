@@ -27,6 +27,7 @@ _EXTRA_COLOR_KEYS = (
 )
 _HEADING_SIZES = ("2xl", "xl", "lg", "base", "sm", "xs")
 _HEX6_RE = re.compile(r"#[0-9a-fA-F]{6}")
+_MODES = ("light", "dark")
 
 
 class TokenError(Exception):
@@ -112,8 +113,12 @@ def contrast_ratio(fg, bg):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def _var(path):
+def var_name(path):
+    """Nome della variabile CSS di un token: `semantic.color.x` -> `--ds-color-x`."""
     return "--ds-" + "-".join(path.split(".")[1:])
+
+
+_var = var_name
 
 
 def _css_block(selector, flat, names):
@@ -133,6 +138,25 @@ def _build_css(light, dark, compact):
         _css_block('[data-density="compact"]', compact, compact_names),
     ]
     return "\n\n".join(blocks) + "\n"
+
+
+def css_variables(mode="light"):
+    """CSS con le sole variabili dei token, letto da `tokens/tokens.json`.
+
+    Con mode="dark" aggiunge in coda un blocco `:root` con le sole variabili
+    scure che differiscono dal chiaro, per i temi scuri scelti da Streamlit.
+    """
+    if mode not in _MODES:
+        raise ValueError(f"modo non valido: {mode!r} (ammessi: {', '.join(_MODES)})")
+    tokens = load_tokens()
+    light = resolve(tokens, "light", "comfortable")
+    dark = resolve(tokens, "dark", "comfortable")
+    compact = resolve(tokens, "light", "compact")
+    variables = _build_css(light, dark, compact)
+    if mode == "dark":
+        dark_names = [n for n in dark if light.get(n) != dark[n]]
+        variables += "\n" + _css_block(":root", dark, dark_names) + "\n"
+    return variables
 
 
 def interpolate_palette(colors, n):

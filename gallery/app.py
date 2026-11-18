@@ -37,6 +37,21 @@ navigation = st.navigation(
             title=t("title.nav_settings"),
             icon=":material/settings:",
         ),
+        st.Page(
+            "app_pages/data.py",
+            title=t("title.nav_data"),
+            icon=":material/bar_chart:",
+        ),
+        st.Page(
+            "app_pages/data_filters.py",
+            title=t("title.nav_data_filters"),
+            icon=":material/tune:",
+        ),
+        st.Page(
+            "app_pages/data_views.py",
+            title=t("title.nav_data_views"),
+            icon=":material/table_chart:",
+        ),
     ]
 )
 navigation.run()

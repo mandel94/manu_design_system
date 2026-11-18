@@ -129,6 +129,92 @@ TEXTS: dict[str, str] = {
     "title.delete_account_dialog": "Eliminare l'account?",
     "body.delete_account_dialog": "Perderai l'accesso e i tuoi report. Non si può recuperare.",
     "confirm.account_deleted": "Account eliminato (prova)",
+    # --- pagina dei dati
+    "title.nav_data": "Dati",
+    "title.data_page": "Pezzi del datakit",
+    "body.data_intro": (
+        "Formattatori, stati, KPI e segnali per mostrare i dati. "
+        "Ogni pezzo è provato con esempi."
+    ),
+    "title.data_formats": "Formattatori",
+    "title.data_states": "Stati dei dati",
+    "title.data_kpi": "Indicatori chiave",
+    "title.data_source": "Riga di fonte",
+    "title.data_signal": "Segnali con regole",
+    "label.format_function": "Formattatore",
+    "label.state_partial": "Parziale",
+    "button.retry": "Riprova",
+    "label.kpi_up_good": "Sale ed è un bene",
+    "label.kpi_up_bad": "Sale ed è un male",
+    "label.kpi_down_bad": "Scende ed è un male",
+    "label.kpi_stable": "Stabile",
+    "label.kpi_trend": "Con andamento",
+    "label.kpi_no_change": "Senza variazione",
+    "caption.kpi_reference": "sulla settimana precedente",
+    "label.source_with_warnings": "Con avvertenze",
+    "caption.source_warning": "18 articoli tolti per traffico anomalo",
+    "label.signal_up": "In forte crescita",
+    "label.signal_down": "In forte calo",
+    "label.signal_steady": "Nella norma",
+    "label.signal_missing": "Dato mancante",
+    "label.signal_sample": "Campione piccolo",
+    "label.signal_revenue": "Ricavi sopra 10k",
+    # --- pagina dei filtri e del periodo
+    "title.nav_data_filters": "Filtri e periodo",
+    "title.data_filters_page": "Filtri e periodo dei dati",
+    "body.data_filters_intro": (
+        "Scegli un periodo e qualche filtro: i valori scelti compaiono in fondo alla pagina."
+    ),
+    "title.data_period": "Periodo e confronto",
+    "title.data_filter_bar": "Barra dei filtri",
+    "title.data_filter_result": "Valori scelti",
+    "label.data_period_shown": "Periodo scelto",
+    "label.data_compare_shown": "Confrontato con",
+    "label.filter_search": "Cerca",
+    "placeholder.filter_search": "es. nome o codice",
+    "label.filter_category": "Categoria",
+    "label.filter_tags": "Etichette",
+    "label.filter_available": "Solo disponibili",
+    # --- pagina delle tabelle e dei grafici
+    "title.nav_data_views": "Tabelle e grafici",
+    "title.data_views_page": "Tabelle e grafici dei dati",
+    "body.data_views_intro": (
+        "Una tabella, due grafici e gli stati di caricamento e di vuoto: "
+        "i valori sono sempre formattati."
+    ),
+    "title.data_table": "Tabella dei dati",
+    "title.data_chart_line": "Grafico a linee",
+    "title.data_chart_bar": "Grafico a barre",
+    "label.table_title": "Titolo",
+    "label.table_category": "Categoria",
+    "label.table_users": "Utenti attivi",
+    "label.table_engagement": "Engagement",
+    "label.table_duration": "Durata",
+    "label.table_change": "Variazione",
+    "label.table_signal": "Segnale",
+    "label.table_push": "Da spingere",
+    "button.download_csv": "Scarica i dati",
+    "empty.table_articles": "Nessun articolo per questi filtri",
+    "label.chart_week": "Settimana",
+    "label.chart_rank": "Posizione",
+    "label.chart_launch": "Nuova guida",
+    "caption.chart_line_series": (
+        "Le guide restano in testa. Le notizie crescono ogni settimana da fine settembre."
+    ),
+    "caption.chart_line_total": (
+        "Utenti attivi da 15.400 a 22.800, sopra la fascia obiettivo dal 26 ottobre. "
+        "La nuova guida esce il 12 ottobre."
+    ),
+    "caption.chart_line_rank": "La classifica sale dall'ottavo al secondo posto in otto settimane.",
+    "caption.chart_bar_category": (
+        "Le guide sono in testa con 11.900 utenti attivi, le interviste ultime con 2.400."
+    ),
+    "caption.chart_bar_change": (
+        "Le notizie crescono di più, +17,3%. Le interviste calano di più, -11,5%."
+    ),
+    "caption.chart_bar_duration": (
+        "La durata più alta è dei video, 4:35 min. La più bassa è delle notizie, 1:02 min."
+    ),
 }
 
 

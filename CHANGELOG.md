@@ -6,7 +6,32 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/).
 ## [Non rilasciato]
 
 ### Aggiunto
-- Scheletro del progetto.
+- Kit dati (`datakit/`):
+  - formattatori italiani e inglesi (`number`, `compact`, `percent`, `delta`, `delta_points`, `delta_number`, `currency`, `duration`, `date`, `period`);
+  - stati dei dati (`data_state`: caricamento, vuoto, errore, parziale);
+  - indicatore KPI con variazione e direzione del bene (`kpi`);
+  - riga di fonte, aggiornamento e avvertenze (`source_line`);
+  - segnali basati su regole (`Rule`, `evaluate`, `signal`);
+  - selettore di periodo con confronto (`period_selector`, `periods`);
+  - barra dei filtri (`filter_bar`, `Filter`);
+  - tabella dati con formati, segnali e download CSV (`data_table`, `Column`);
+  - grafici a barre e a linee con testo alternativo obbligatorio (`bar_chart`, `line_chart`).
+- Galleria: pagine Dati, Filtri e periodo, Tabelle e grafici.
+- Token `semantic.color.border.focus` e regola di focus da tastiera visibile (anello pieno, contrasto almeno 3:1).
+- Test di distinguibilità della palette per protanopia, deuteranopia e tritanopia.
+- Regole 23-32 in `RULES.md` per il kit dati; sezione "Limiti noti" nel README.
+- Pagina Impostazioni della galleria (dimostrativa).
+
+### Cambiato
+- Palette categorica chiara: il colore 3 passa da `#007F73` a `#2C7A57` e il 6 da `#9A7200` a `#984400`, perché in protanopia e deuteranopia erano quasi indistinguibili da altri della serie.
+- I colori che dipendono dal tema usano `light-dark()` (blocco `html:root`): l'app segue il cambio di tema anche a pagina aperta, dove `st.context.theme` può essere in ritardo.
+- `tools/build_tokens.py`: nuova funzione pubblica `css_variables(mode)`; `core/styles.py` non usa più funzioni private.
+- `tests/test_settings_page.py`: il controllo sulle pagine registrate guarda solo le prime tre (ne sono arrivate altre dopo).
+- `tests/test_datakit_charts.py`: la costante `NBSP` era uno spazio normale per errore di trascrizione, ora è ` `.
+
+### Corretto
+- Il pulsante primario in tema scuro dopo un cambio di tema a runtime aveva testo bianco su azzurro (contrasto 2,5:1).
+- L'anello di focus dei pulsanti era semitrasparente (circa 2,2:1 sul bianco).
 
 ## [0.0.0]
 

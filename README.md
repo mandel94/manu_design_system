@@ -29,7 +29,7 @@ datakit/     grafici, tabelle, KPI, filtri, selettore di periodo, formattatori
 templates/   dashboard, esplorazione, report
 gallery/     galleria dei componenti e delle regole d'uso
   app.py         ingresso della galleria
-  app_pages/     le pagine (token, core)
+  app_pages/     le pagine (token, core, impostazioni, dati, filtri, tabelle e grafici)
   texts.py       i testi visibili, letti con t(chiave)
 docs/        guida di riferimento
 ```
@@ -42,9 +42,17 @@ Dalla radice del repo:
 .\.venv\Scripts\python.exe -m streamlit run gallery/app.py
 ```
 
+## Limiti noti
+
+- La pagina Impostazioni della galleria è dimostrativa: non salva nulla.
+- Streamlit non espone `aria-invalid` sui campi: il messaggio di errore c'è, con icona e testo, ma non è collegato al campo per chi usa uno screen reader. Non ho provato il sistema con uno screen reader reale.
+- Alcune etichette interne di Streamlit (per esempio "Help for ..." sui tooltip e il segnaposto del multiselect) sono in inglese: si possono cambiare solo dove il pezzo passa il testo.
+- I controlli di microcopy sui testi della galleria sono euristici: segnalano i casi evidenti, non sostituiscono una rilettura.
+- `st.context.theme` può essere sbagliato durante un cambio tema: i colori che dipendono dal tema usano `light-dark()` e non il tema letto da Python.
+
 ## Roadmap
 
-1. Tre casi reali: partire da tre usi concreti, non da un'idea astratta.
+1. Tre usi concreti: partire da usi veri, non da un'idea astratta.
 2. Token: colori, spaziature, tipografia, densita'.
 3. Core: primitive e componenti composti.
 4. Sei pezzi dati: KPI, linee, barre orizzontali, tabella, barra filtri, selettore di periodo.

@@ -44,3 +44,16 @@ Regole brevi e numerate. Valgono per chi scrive il codice, assistenti di coding 
 ## Testi dell'interfaccia
 
 22. Il testo dell'interfaccia dà del tu: il registro è uno solo in tutta l'app.
+
+## Kit dati
+
+23. Numeri, date e periodi si scrivono solo con i formattatori del datakit (`datakit.formats`), mai con f-string nelle pagine. Il formato è italiano di default; l'inglese (`locale="en"`) solo dove un report lo richiede.
+24. Una variazione dice di quanto, rispetto a cosa e se è un bene: segno, riferimento e direzione del bene (`good="up"` o `"down"`). Freccia e colore vanno sempre insieme.
+25. Ogni schermata di dati dichiara fonte, aggiornamento e avvertenze con `source_line`.
+26. I segnali nascono da regole esplicite con soglia (`Rule`): testo e icona, mai il solo colore.
+27. Gli stati dei dati sono quattro: caricamento, vuoto, errore, parziale. Ogni pezzo dati li gestisce con `data_state`.
+28. Ogni grafico ha un testo alternativo (`summary`), obbligatorio. Oltre le 4 serie servono etichette dirette o marcatori: la palette da sola non basta per chi ha una carenza della visione dei colori.
+29. Le palette categoriche restano distinguibili anche con protanopia, deuteranopia e tritanopia (testato in `tests/test_tokens_daltonismo.py`).
+30. Il focus da tastiera è sempre visibile: token `color.border.focus`, contrasto almeno 3:1 su ogni sfondo, anello pieno.
+31. Il vocabolario delle metriche è una regola di prodotto: un termine, un significato, lo stesso in tutta l'app (per esempio "sessioni" e "visite" non sono sinonimi).
+32. I colori che cambiano con il tema usano `light-dark()` nel CSS dei pezzi, perché `st.context.theme` può essere sbagliato durante un cambio tema.
