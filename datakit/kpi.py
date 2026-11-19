@@ -11,11 +11,11 @@ _GOOD = ("up", "down")
 _STATES = ("loading", "empty", "error")
 
 
-def _delta_args(change, change_text, reference, good):
+def _delta_args(change, change_text, good):
     """Argomenti di `st.metric` per la variazione: testo, colore e freccia."""
     if change is None:
         return {}
-    text = f"{change_text} {reference}" if reference else change_text
+    text = change_text
     if change == 0:
         return {"delta": text, "delta_color": "gray", "delta_arrow": "off"}
     rises = change > 0
@@ -44,7 +44,9 @@ def kpi(
     """Mostra un KPI con etichetta, valore e variazione, su `st.metric`.
 
     `good` dice se salire ("up") o scendere ("down") è un bene: decide il colore
-    del delta, mentre la freccia segue sempre il segno di `change`. Con `state`
+    del delta, mentre la freccia segue sempre il segno di `change`. `reference`
+    (es. "sulla settimana precedente") va in una didascalia sotto la variazione.
+    Con `state`
     (loading, empty o error) mostra lo stato al posto del valore.
     """
     if good not in _GOOD:
@@ -64,5 +66,8 @@ def kpi(
                 help=help,
                 chart_data=trend,
                 chart_type="line",
-                **_delta_args(change, change_text, reference, good),
+                **_delta_args(change, change_text, good),
             )
+            if reference and change is not None:
+                # Il riferimento sta in una didascalia: nel delta verrebbe troncato.
+                st.caption(reference)

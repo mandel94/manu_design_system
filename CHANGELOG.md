@@ -26,6 +26,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/).
 - Palette categorica chiara: il colore 3 passa da `#007F73` a `#2C7A57` e il 6 da `#9A7200` a `#984400`, perché in protanopia e deuteranopia erano quasi indistinguibili da altri della serie.
 - I colori che dipendono dal tema usano `light-dark()` (blocco `html:root`): l'app segue il cambio di tema anche a pagina aperta, dove `st.context.theme` può essere in ritardo.
 - `tools/build_tokens.py`: nuova funzione pubblica `css_variables(mode)`; `core/styles.py` non usa più funzioni private.
+- `kpi`: il parametro `reference` (es. "sulla settimana precedente") non è più unito al testo del delta, dove nelle card strette veniva troncato: ora è una didascalia sotto la variazione e può andare a capo. Il delta contiene solo `change_text`. Aggiornati due test che descrivevano il vecchio comportamento.
 - `tests/test_settings_page.py`: il controllo sulle pagine registrate guarda solo le prime tre (ne sono arrivate altre dopo).
 - `tests/test_datakit_charts.py`: la costante `NBSP` era uno spazio normale per errore di trascrizione, ora è ` `.
 

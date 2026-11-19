@@ -5,7 +5,10 @@ good="up", help=None, trend=None, state=None, state_message=None)` e'
 costruito su `st.metric`. La variazione ha una direzione del bene: salire e'
 bene con `good="up"`, scendere e' bene con `good="down"`. Freccia e colore
 sono espliciti (mai solo colore, regola 14): il delta di `st.metric` e'
-`change_text` seguito da `reference`.
+`change_text` e basta. Il `reference` (es. "sulla settimana precedente") non
+sta nel delta, che nelle card strette verrebbe troncato: appare in una
+`st.caption` sotto la metrica, dentro lo stesso contenitore, solo se c'e' anche
+una variazione e non c'e' uno stato.
 
 Come si legge `st.metric` in AppTest (Streamlit 1.67): `at.metric[i]` espone
 `label`, `value`, `delta` e `help`; il colore e la freccia stanno nel proto
@@ -142,11 +145,61 @@ def test_delta_senza_reference_e_solo_il_testo_della_variazione():
     assert metric.delta == "+3,2%"
 
 
-def test_delta_con_reference_e_testo_spazio_riferimento():
+def test_delta_con_reference_contiene_solo_il_testo_della_variazione():
+    # Contratto cambiato: prima il delta era "+3,2% sulla settimana precedente".
     metric = one_metric(
         change=3.2, change_text="+3,2%", reference="sulla settimana precedente"
     )
-    assert metric.delta == "+3,2% sulla settimana precedente"
+    assert metric.delta == "+3,2%"
+
+
+def test_con_reference_il_riferimento_e_una_caption_nel_contenitore():
+    at = run(kpi_script(change=3.2, change_text="+3,2%", reference="sulla settimana precedente"))
+    assert not at.exception, at.exception
+    assert captions_in(at.get_by_key("ds-kpi-k")) == ["sulla settimana precedente"]
+
+
+def test_la_caption_del_riferimento_viene_dopo_la_metrica():
+    at = run(kpi_script(change=3.2, change_text="+3,2%", reference="sulla settimana precedente"))
+    assert not at.exception, at.exception
+    types = [getattr(n, "type", None) for n in at.get_by_key("ds-kpi-k")]
+    assert "metric" in types and "caption" in types, types
+    assert types.index("metric") < types.index("caption"), types
+
+
+def test_senza_reference_non_c_e_nessuna_caption():
+    at = run(kpi_script(change=3.2, change_text="+3,2%"))
+    assert not at.exception, at.exception
+    assert captions_in(at.get_by_key("ds-kpi-k")) == []
+
+
+def test_reference_vuoto_non_produce_nessuna_caption():
+    at = run(kpi_script(change=3.2, change_text="+3,2%", reference=""))
+    assert not at.exception, at.exception
+    assert captions_in(at.get_by_key("ds-kpi-k")) == []
+    assert at.metric[0].delta == "+3,2%"
+
+
+def test_reference_senza_change_non_produce_nessuna_caption():
+    """Il riferimento senza variazione non ha senso: niente caption, niente delta."""
+    at = run(kpi_script(reference="sulla settimana precedente"))
+    assert not at.exception, at.exception
+    assert captions_in(at.get_by_key("ds-kpi-k")) == []
+    assert at.metric[0].delta == ""
+    assert direction_of(at.metric[0]) == "NONE"
+
+
+@pytest.mark.parametrize("state", STATES)
+def test_con_uno_stato_il_riferimento_non_compare(state):
+    at = run(
+        kpi_script(
+            state=state, change=3.2, change_text="+3,2%", reference="sulla settimana precedente"
+        )
+    )
+    assert not at.exception, at.exception
+    assert not any(
+        "sulla settimana precedente" in v for v in texts_in(at.get_by_key("ds-kpi-k"))
+    )
 
 
 def test_senza_change_non_c_e_nessun_delta():
@@ -187,10 +240,14 @@ def test_good_di_default_e_up():
 
 
 def test_la_variazione_zero_ha_delta_grigio_senza_freccia_ma_con_testo():
-    metric = one_metric(change=0, change_text="stabile", reference="sulla settimana precedente")
-    assert metric.delta == "stabile sulla settimana precedente"
+    # Contratto cambiato: prima il delta era "stabile sulla settimana precedente".
+    at = run(kpi_script(change=0, change_text="stabile", reference="sulla settimana precedente"))
+    assert not at.exception, at.exception
+    metric = at.metric[0]
+    assert metric.delta == "stabile"
     assert color_of(metric) == "GRAY"
     assert direction_of(metric) == "NONE"
+    assert captions_in(at.get_by_key("ds-kpi-k")) == ["sulla settimana precedente"]
 
 
 # --------------------------------------------------------- 3. ValueError
