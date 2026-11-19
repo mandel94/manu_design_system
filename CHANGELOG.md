@@ -5,6 +5,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/).
 
 ## [Non rilasciato]
 
+## [0.1.0] - 2026-11-19
+
+Primo rilascio: i tre strati (core, kit dati, template) ci sono tutti, con la galleria e le regole. Il sistema è provato su dati di esempio, non ancora su un dataset reale; i limiti noti stanno nel README.
+
 ### Aggiunto
 - Kit dati (`datakit/`):
   - formattatori italiani e inglesi (`number`, `compact`, `percent`, `delta`, `delta_points`, `delta_number`, `currency`, `duration`, `date`, `period`);
