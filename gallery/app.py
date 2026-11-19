@@ -52,6 +52,11 @@ navigation = st.navigation(
             title=t("title.nav_data_views"),
             icon=":material/table_chart:",
         ),
+        st.Page(
+            "app_pages/template_dashboard.py",
+            title=t("title.nav_template_dashboard"),
+            icon=":material/dashboard:",
+        ),
     ]
 )
 navigation.run()

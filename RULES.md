@@ -45,6 +45,12 @@ Regole brevi e numerate. Valgono per chi scrive il codice, assistenti di coding 
 
 22. Il testo dell'interfaccia dà del tu: il registro è uno solo in tutta l'app.
 
+## Template
+
+33. Un template compone solo pezzi del core e del datakit: non definisce stili, colori o misure e non ha stato proprio. Se serve un pezzo nuovo, nasce nello strato sotto.
+34. Ogni pagina di dati ha un solo titolo di pagina, dichiara la fonte (`source` è obbligatoria, regola 25) e dà un titolo a ogni sezione.
+35. Lo stato della pagina (caricamento, vuoto, errore, parziale) si decide dopo i controlli: `state` può essere una funzione del valore dei controlli. Con caricamento, vuoto o errore i controlli e la riga di fonte restano, così si può cambiare periodo o filtro.
+
 ## Kit dati
 
 23. Numeri, date e periodi si scrivono solo con i formattatori del datakit (`datakit.formats`), mai con f-string nelle pagine. Il formato è italiano di default; l'inglese (`locale="en"`) solo dove un report lo richiede.

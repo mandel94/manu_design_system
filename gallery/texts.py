@@ -215,6 +215,32 @@ TEXTS: dict[str, str] = {
     "caption.chart_bar_duration": (
         "La durata più alta è dei video, 4:35 min. La più bassa è delle notizie, 1:02 min."
     ),
+    # --- pagina del template dashboard
+    "title.nav_template_dashboard": "Dashboard",
+    "title.template_dashboard_page": "Dashboard dei contenuti",
+    "body.template_dashboard_intro": (
+        "Periodo, filtri, indicatori chiave, grafici e tabella. I dati sono di esempio."
+    ),
+    "title.template_section_line": "Andamento degli utenti attivi",
+    "title.template_section_bar": "Utenti attivi per categoria",
+    "title.template_section_table": "Articoli più letti",
+    "caption.template_section_line": "Il totale di ogni giorno, con i filtri applicati.",
+    "caption.template_section_bar": "Il totale del periodo scelto.",
+    "caption.template_section_table": "Dal più letto al meno letto.",
+    "caption.template_summary_line": (
+        "Utenti attivi per giorno nel periodo scelto, con i giorni più forti e quelli più deboli."
+    ),
+    "caption.template_summary_bar": (
+        "Utenti attivi del periodo per categoria, dalla più letta alla meno letta."
+    ),
+    "caption.template_source": "Dati di esempio generati nel codice",
+    "caption.template_ref_previous": "sul periodo precedente",
+    "caption.template_ref_last_year": "sullo stesso periodo di un anno fa",
+    "label.template_day": "Giorno",
+    "label.template_kpi_users": "Utenti attivi al giorno",
+    "label.template_kpi_duration": "Durata media",
+    "label.template_kpi_articles": "Articoli letti",
+    "placeholder.template_search": "es. borsa o scarpe",
 }
 
 

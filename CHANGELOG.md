@@ -21,6 +21,9 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/).
 - Test di distinguibilità della palette per protanopia, deuteranopia e tritanopia.
 - Regole 23-32 in `RULES.md` per il kit dati; sezione "Limiti noti" nel README.
 - Pagina Impostazioni della galleria (dimostrativa).
+- Primo template, `dashboard` (`templates/`): titolo, descrizione, controlli, stato della pagina, KPI (fino a 4), sezioni a tutta o mezza larghezza e riga di fonte obbligatoria. `state` può essere una funzione del valore dei controlli.
+- Pagina Dashboard della galleria, con periodo, filtri, KPI, grafici e tabella su dati di esempio.
+- Regole 33-35 in `RULES.md` per i template.
 
 ### Cambiato
 - Palette categorica chiara: il colore 3 passa da `#007F73` a `#2C7A57` e il 6 da `#9A7200` a `#984400`, perché in protanopia e deuteranopia erano quasi indistinguibili da altri della serie.
